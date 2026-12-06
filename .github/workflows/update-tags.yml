@@ -1,0 +1,37 @@
+name: Update Codeforces Tags Chart
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # Se actualiza todos los días automáticamente
+  workflow_dispatch:     # Permite ejecutarlo manualmente cuando quieras
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install matplotlib
+
+      - name: Generate Tags Chart
+        run: |
+          mkdir -p assets
+          python scripts/generate_tags_chart.py
+
+      - name: Commit and push chart
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add assets/tags-solved.svg
+          git diff --quiet && git diff --staged --quiet || git commit -m "chore: update tags solved chart"
+          git push

@@ -1,0 +1,12 @@
+# Archivos compilados de Java
+*.class
+
+# Archivos de entrada/salida de pruebas locales
+*.txt
+
+# Carpeta de la extensión Competitive Programming Helper (CPH) en VS Code
+.cph/
+
+# Archivos de sistema operativos (por si acaso)
+.DS_Store
+Thumbs.db
