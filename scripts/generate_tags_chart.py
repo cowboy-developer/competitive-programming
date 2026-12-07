@@ -122,12 +122,18 @@ avatar_box = patches.FancyBboxPatch(
 ax_card.add_patch(avatar_box)
 
 try:
-    req_img = urllib.request.Request(photo_url, headers=HEADERS)
+    img_headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Referer": "https://codeforces.com" + "/",
+        "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8"
+    }
+    req_img = urllib.request.Request(photo_url, headers=img_headers)
     with urllib.request.urlopen(req_img, timeout=15) as resp_img:
         img_bytes = resp_img.read()
     img = Image.open(io.BytesIO(img_bytes)).convert("RGB")
     ax_card.imshow(img, extent=[567, 718, 37, 193], aspect="auto", zorder=3)
-except Exception:
+except Exception as e:
+    print(f"Error descargando avatar ({photo_url}): {e}")
     ax_card.text(642, 115, "No Avatar", ha="center", va="center", fontsize=9, color="#8B949E")
 
 plt.subplots_adjust(left=0, right=1, top=1, bottom=0)

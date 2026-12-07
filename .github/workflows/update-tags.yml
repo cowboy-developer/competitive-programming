@@ -2,8 +2,13 @@ name: Update Codeforces Charts
 
 on:
   schedule:
-    - cron: '0 6 * * *' # Se actualiza todos los días automáticamente
-  workflow_dispatch:     # Permite ejecutarlo manualmente cuando quieras
+    - cron: '0 6 * * *'
+  push:
+    branches: [ main ]
+    paths:
+      - 'by-rating/**'
+      - 'contests/**'
+  workflow_dispatch:
 
 permissions:
   contents: write
