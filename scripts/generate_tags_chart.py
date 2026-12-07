@@ -37,12 +37,14 @@ def get_cf_rating_color(rating):
 
 
 # 1. OBTENER DATOS DE CODEFORCES
-info_data = fetch_json("https://codeforces.com" + HANDLE)
+BASE_API = "https://codeforces.com" + "/api/"
+info_data = fetch_json(BASE_API + "user.info?handles=" + HANDLE)
 user_info = info_data["result"][0]
 
 status_data = fetch_json(
-    "https://codeforces.com" + HANDLE + "&from=1&count=10000"
+    BASE_API + "user.status?handle=" + HANDLE + "&from=1&count=10000"
 )
+
 
 solved_problems = set()
 tag_counts = Counter()
