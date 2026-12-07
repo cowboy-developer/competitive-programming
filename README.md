@@ -10,10 +10,15 @@ Repositorio con mis soluciones a problemas de programación competitiva en **Cod
 ## 📊 Estadísticas y Actividad
 
 ### Perfil y Mapa de Actividad (CP Insights)
-[![CP Insights](https://cp-insights-three.vercel.app/api/profile?handle=cowboy_developer&theme=dark&heatmap=true)](https://codeforces.com/profile/cowboy_developer)
+[![Codeforces Profile](assets/profile-card.svg)](https://codeforces.com/profile/cowboy_developer)
+
+[![Activity Heatmap](assets/activity-heatmap.svg)](https://codeforces.com/profile/cowboy_developer)
 
 ### Tarjeta de Rendimiento
 [![Codeforces Stats](https://codeforces-readme-stats.vercel.app/api/card?username=cowboy_developer&theme=tokyonight&disable_animations=false&show_icons=true&force_username=true)](https://codeforces.com/profile/cowboy_developer)
+
+### Distribución por Dificultad (Problem Ratings)
+![Problem Ratings](assets/ratings-solved.svg)
 
 ### Distribución de Temas Resueltos
 ![Tags Solved](assets/tags-solved.svg)

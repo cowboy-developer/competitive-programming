@@ -1,4 +1,4 @@
-name: Update Codeforces Tags Chart
+name: Update Codeforces Charts
 
 on:
   schedule:
@@ -21,17 +21,17 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install matplotlib
+        run: pip install matplotlib pillow
 
-      - name: Generate Tags Chart
+      - name: Generate Charts
         run: |
           mkdir -p assets
           python scripts/generate_tags_chart.py
 
-      - name: Commit and push chart
+      - name: Commit and push charts
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add assets/tags-solved.svg
-          git diff --quiet && git diff --staged --quiet || git commit -m "chore: update tags solved chart"
+          git add assets/
+          git diff --quiet && git diff --staged --quiet || git commit -m "chore: update codeforces charts"
           git push
