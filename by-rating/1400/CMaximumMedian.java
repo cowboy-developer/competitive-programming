@@ -30,15 +30,14 @@ public class CMaximumMedian {
         long r = b[0] + k;
         long ans = l;
 
-        while (l <= r) {
+        while(l <= r){
             long med = l + (r - l) / 2;
 
-            if (check(med, k, b)) {
+            if(check(med, k, b)){
                 ans = med;
                 l = med + 1;
-            } else {
+            }else
                 r = med - 1;
-            }
         }
 
         System.out.println(ans);

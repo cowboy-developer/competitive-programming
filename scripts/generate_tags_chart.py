@@ -231,7 +231,7 @@ plt.savefig("assets/ratings-solved.svg", format="svg", bbox_inches="tight")
 plt.close(fig2)
 
 # =========================================================
-# 4. MAPA DE ACTIVIDAD ANUAL (ASSETS/ACTIVITY-HEATMAP.SVG)
+# 4. MAPA DE ACTIVIDAD MENSUAL (ASSETS/ACTIVITY-HEATMAP.SVG)
 # =========================================================
 daily_subs = Counter()
 for sub in status_data.get("result", []):
@@ -241,10 +241,14 @@ for sub in status_data.get("result", []):
         daily_subs[day_str] += 1
 
 today = datetime.datetime.now(datetime.timezone.utc).date()
-# Retroceder hasta el domingo de hace 52 semanas para alinear la cuadrícula
-start_date = today - datetime.timedelta(days=today.weekday() + 1 + 52 * 7)
 
-fig_hm, ax_hm = plt.subplots(figsize=(9.5, 2.1), dpi=150)
+# 1. CAMBIO: Retroceder hasta el domingo de hace 4 semanas (aprox. 30-35 días)
+# Nota: Si hoy es domingo (weekday == 6), ajustamos para no sumar una semana extra innecesaria
+days_since_sunday = (today.weekday() + 1) % 7
+start_date = today - datetime.timedelta(days=days_since_sunday + 4 * 7)
+
+# 2. CAMBIO: Reducir el ancho de figsize de 9.5 a 2.8 para que se vea proporcionado
+fig_hm, ax_hm = plt.subplots(figsize=(2.8, 2.1), dpi=150)
 fig_hm.patch.set_facecolor("#0D1117")
 ax_hm.set_facecolor("#0D1117")
 
@@ -260,19 +264,23 @@ def get_heat_color(count):
     else:
         return "#39D353"  # Verde neón (racha alta)
 
-total_year_subs = 0
+total_month_subs = 0
 current_date = start_date
 col = 0
 month_labels = {}
 
 while current_date <= today:
     row = (current_date.weekday() + 1) % 7  # Domingo = 0, Sábado = 6
-    if current_date.day <= 7 and row == 0:
+    
+    # 3. CAMBIO: Mostrar el nombre del mes en la primera columna o al cambiar de mes
+    if col == 0 and row == 0:
+        month_labels[col] = current_date.strftime("%b")
+    elif current_date.day == 1:
         month_labels[col] = current_date.strftime("%b")
 
     day_key = current_date.strftime("%Y-%m-%d")
     count = daily_subs.get(day_key, 0)
-    total_year_subs += count
+    total_month_subs += count
 
     rect = patches.FancyBboxPatch(
         (col * 14, (6 - row) * 14), 10.5, 10.5,
@@ -298,10 +306,11 @@ ax_hm.set_xlim(-32, (col + 1) * 14)
 ax_hm.set_ylim(-8, 7 * 14 + 22)
 ax_hm.axis("off")
 
+# 4. CAMBIO: Actualizar el texto del título
 ax_hm.set_title(
-    f"Actividad en los últimos 12 meses ({total_year_subs} envíos)",
+    f"Actividad en el último mes ({total_month_subs} envíos)",
     loc="left",
-    fontsize=11,
+    fontsize=10,
     fontweight="bold",
     color="#F0F6FC",
     pad=8
@@ -310,3 +319,4 @@ ax_hm.set_title(
 plt.tight_layout()
 plt.savefig("assets/activity-heatmap.svg", format="svg", bbox_inches="tight", facecolor="#0D1117")
 plt.close(fig_hm)
+
