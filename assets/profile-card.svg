@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-10T22:18:33.967707</dc:date>
+    <dc:date>2026-12-11T02:19:46.311351</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 2.88 2.88 2.88 12.96
 L 2.88 152.64 
 Q 2.88 162.72 12.96 162.72 
 z
-" clip-path="url(#pb488569858)" style="fill: #161b22; stroke: #30363d; stroke-width: 1.5; stroke-linejoin: miter"/>
+" clip-path="url(#p8f9ec8e4f2)" style="fill: #161b22; stroke: #30363d; stroke-width: 1.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 412.56 140.4 
@@ -53,7 +53,7 @@ Q 406.8 25.2 406.8 30.96
 L 406.8 134.64 
 Q 406.8 140.4 412.56 140.4 
 z
-" clip-path="url(#pb488569858)" style="fill: #0d1117; stroke: #30363d; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#p8f9ec8e4f2)" style="fill: #0d1117; stroke: #30363d; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <!-- Codeforces -->
@@ -1123,7 +1123,7 @@ z
     </g>
    </g>
    <g id="text_8">
-    <!-- 224 -->
+    <!-- 225 -->
     <g style="fill: #f0f6fc" transform="translate(259.2 135.36) scale(0.24 -0.24)">
      <defs>
       <path id="DejaVuSans-Bold-15" d="M 1844 884 
@@ -1148,29 +1148,10 @@ Q 3472 2313 2841 1759
 L 1844 884 
 z
 " transform="scale(0.015625)"/>
-      <path id="DejaVuSans-Bold-17" d="M 2356 3675 
-L 1038 1722 
-L 2356 1722 
-L 2356 3675 
-z
-M 2156 4666 
-L 3494 4666 
-L 3494 1722 
-L 4159 1722 
-L 4159 850 
-L 3494 850 
-L 3494 0 
-L 2356 0 
-L 2356 850 
-L 288 850 
-L 288 1881 
-L 2156 4666 
-z
-" transform="scale(0.015625)"/>
      </defs>
      <use xlink:href="#DejaVuSans-Bold-15"/>
      <use xlink:href="#DejaVuSans-Bold-15" transform="translate(69.578125 0)"/>
-     <use xlink:href="#DejaVuSans-Bold-17" transform="translate(139.15625 0)"/>
+     <use xlink:href="#DejaVuSans-Bold-18" transform="translate(139.15625 0)"/>
     </g>
    </g>
    <g id="text_9">
@@ -1221,7 +1202,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pb488569858">
+  <clipPath id="p8f9ec8e4f2">
    <rect x="0" y="0" width="540" height="165.6"/>
   </clipPath>
  </defs>
