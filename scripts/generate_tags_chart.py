@@ -253,18 +253,19 @@ fig_hm, ax_hm = plt.subplots(figsize=(2.8, 2.1), dpi=150)
 fig_hm.patch.set_facecolor("#0D1117")
 ax_hm.set_facecolor("#0D1117")
 
-# Paleta de alto contraste sobre fondo oscuro #0D1117
+# Paleta en Rojo Fosforescente de alto contraste sobre #0D1117
 def get_heat_color(count):
     if count == 0:
-        return "#1B222C"  # Gris azulado (celda vacía bien definida)
+        return "#1E222A"  # Gris oscuro definido (se ve claro dónde no hubo envíos)
     elif count == 1:
-        return "#196C2E"  # Verde esmeralda claro (visible desde 1 envío)
+        return "#991B1B"  # Rojo carmesí intenso (visible desde 1 envío)
     elif count <= 3:
-        return "#2EA043"  # Verde brillante
+        return "#EF4444"  # Rojo brillante
     elif count <= 6:
-        return "#56D364"  # Verde neón claro
+        return "#FF2A55"  # Rojo fosforescente / neón
     else:
-        return "#A2F6AC"  # Verde menta luminoso (racha alta)
+        return "#FF6B8B"  # Rojo neón luminoso (racha alta)
+
 
 total_month_subs = 0
 current_date = start_date
@@ -283,11 +284,10 @@ while current_date <= today:
     count = daily_subs.get(day_key, 0)
     total_month_subs += count
 
-    rect = patches.FancyBboxPatch(
+    rect = patches.Rectangle(
         (col * 14, (6 - row) * 14), 10.5, 10.5,
-        boxstyle="round,pad=0,rounding_size=2",
-        linewidth=0.6,
-        edgecolor="#30363D",
+        linewidth=0.8,
+        edgecolor="#3B4252",
         facecolor=get_heat_color(count)
     )
     ax_hm.add_patch(rect)
