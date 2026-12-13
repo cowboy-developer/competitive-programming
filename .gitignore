@@ -10,3 +10,9 @@
 # Archivos de sistema operativos (por si acaso)
 .DS_Store
 Thumbs.db
+
+# Configuración Visual Studio Code
+.vscode/
+
+# Archivos ejecutables de los programas en C++
+output/
