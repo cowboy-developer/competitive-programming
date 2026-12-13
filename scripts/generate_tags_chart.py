@@ -233,36 +233,38 @@ plt.close(fig2)
 # =========================================================
 # 4. MAPA DE ACTIVIDAD MENSUAL (ASSETS/ACTIVITY-HEATMAP.SVG)
 # =========================================================
+# Zona horaria local (UTC-6) para coincidir exactamente con el calendario web de CF
+local_tz = datetime.timezone(datetime.timedelta(hours=-6))
+
 daily_subs = Counter()
 for sub in status_data.get("result", []):
     ts = sub.get("creationTimeSeconds")
     if ts:
-        day_str = datetime.datetime.fromtimestamp(ts, tz=datetime.timezone.utc).strftime("%Y-%m-%d")
+        day_str = datetime.datetime.fromtimestamp(ts, tz=local_tz).strftime("%Y-%m-%d")
         daily_subs[day_str] += 1
 
-today = datetime.datetime.now(datetime.timezone.utc).date()
+today = datetime.datetime.now(local_tz).date()
 
-# 1. CAMBIO: Retroceder hasta el domingo de hace 4 semanas (aprox. 30-35 días)
-# Nota: Si hoy es domingo (weekday == 6), ajustamos para no sumar una semana extra innecesaria
+# Retroceder hasta el domingo de hace 4 semanas (último mes)
 days_since_sunday = (today.weekday() + 1) % 7
 start_date = today - datetime.timedelta(days=days_since_sunday + 4 * 7)
 
-# 2. CAMBIO: Reducir el ancho de figsize de 9.5 a 2.8 para que se vea proporcionado
 fig_hm, ax_hm = plt.subplots(figsize=(2.8, 2.1), dpi=150)
 fig_hm.patch.set_facecolor("#0D1117")
 ax_hm.set_facecolor("#0D1117")
 
+# Paleta de alto contraste sobre fondo oscuro #0D1117
 def get_heat_color(count):
     if count == 0:
-        return "#161B22"  # Sin actividad
+        return "#1B222C"  # Gris azulado (celda vacía bien definida)
     elif count == 1:
-        return "#0E4429"  # Verde muy oscuro
+        return "#196C2E"  # Verde esmeralda claro (visible desde 1 envío)
     elif count <= 3:
-        return "#006D32"  # Verde medio
+        return "#2EA043"  # Verde brillante
     elif count <= 6:
-        return "#26A641"  # Verde brillante
+        return "#56D364"  # Verde neón claro
     else:
-        return "#39D353"  # Verde neón (racha alta)
+        return "#A2F6AC"  # Verde menta luminoso (racha alta)
 
 total_month_subs = 0
 current_date = start_date
@@ -271,8 +273,7 @@ month_labels = {}
 
 while current_date <= today:
     row = (current_date.weekday() + 1) % 7  # Domingo = 0, Sábado = 6
-    
-    # 3. CAMBIO: Mostrar el nombre del mes en la primera columna o al cambiar de mes
+
     if col == 0 and row == 0:
         month_labels[col] = current_date.strftime("%b")
     elif current_date.day == 1:
@@ -285,8 +286,8 @@ while current_date <= today:
     rect = patches.FancyBboxPatch(
         (col * 14, (6 - row) * 14), 10.5, 10.5,
         boxstyle="round,pad=0,rounding_size=2",
-        linewidth=0.5,
-        edgecolor="#21262D",
+        linewidth=0.6,
+        edgecolor="#30363D",
         facecolor=get_heat_color(count)
     )
     ax_hm.add_patch(rect)
@@ -297,16 +298,15 @@ while current_date <= today:
 
 # Etiquetas de meses arriba y días a la izquierda
 for c, m_name in month_labels.items():
-    ax_hm.text(c * 14, 7 * 14 + 4, m_name, fontsize=7.5, color="#8B949E")
+    ax_hm.text(c * 14, 7 * 14 + 4, m_name, fontsize=7.5, color="#C9D1D9")
 
 for r, d_name in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
-    ax_hm.text(-28, (6 - r) * 14 + 2, d_name, fontsize=7.5, color="#8B949E")
+    ax_hm.text(-28, (6 - r) * 14 + 2, d_name, fontsize=7.5, color="#C9D1D9")
 
 ax_hm.set_xlim(-32, (col + 1) * 14)
 ax_hm.set_ylim(-8, 7 * 14 + 22)
 ax_hm.axis("off")
 
-# 4. CAMBIO: Actualizar el texto del título
 ax_hm.set_title(
     f"Actividad en el último mes ({total_month_subs} envíos)",
     loc="left",
