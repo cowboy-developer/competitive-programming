@@ -48,9 +48,9 @@ void solve(){
     ll bP = b / g;
 
     ll ans = LLONG_MAX;
-    if (aP > 1) 
+    if(aP > 1) 
         ans = min(ans, mejorCandidato(aP, g));
-    if (bP > 1) 
+    if(bP > 1) 
         ans = min(ans, mejorCandidato(bP, g));
 
     cout << ans << '\n';
