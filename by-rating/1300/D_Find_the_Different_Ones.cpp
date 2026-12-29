@@ -33,11 +33,11 @@ void solve() {
         int l, r; 
         cin >> l >> r;
         --l; --r;
-        if(h[l]==h[r]){
+        if(h[l]==h[r])
             cout << "-1 -1\n";
-        }else{
+        else
             cout << l+1 << " " << h[l]+1 <<'\n';
-        }
+        
     }
     cout << '\n';
 }
@@ -53,3 +53,16 @@ int main() {
     }
     return 0;
 }
+/*
+Practica con:
+https://codeforces.com/problemset/problem/1800/D 1100
+https://codeforces.com/problemset/problem/313/B  1200
+https://codeforces.com/problemset/problem/1793/C 1200
+https://codeforces.com/problemset/problem/1857/D 1200
+https://codeforces.com/problemset/problem/1843/D 1300
+https://codeforces.com/problemset/problem/1932/C 1400
+
+
+
+
+*/
