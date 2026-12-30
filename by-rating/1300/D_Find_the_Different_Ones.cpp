@@ -55,14 +55,9 @@ int main() {
 }
 /*
 Practica con:
-https://codeforces.com/problemset/problem/1800/D 1100
-https://codeforces.com/problemset/problem/313/B  1200
+https://codeforces.com/problemset/problem/313/B 1100 hecho
 https://codeforces.com/problemset/problem/1793/C 1200
 https://codeforces.com/problemset/problem/1857/D 1200
 https://codeforces.com/problemset/problem/1843/D 1300
 https://codeforces.com/problemset/problem/1932/C 1400
-
-
-
-
 */
